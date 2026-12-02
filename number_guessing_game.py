@@ -3,6 +3,7 @@ import random
 def guessing_game():
     number= random.randint(1,100) #we import random so that we can generate a random  number between 1 to 100
     guesses=[]
+    previous_guess = None
 
     print("\n-----------------------")
     print(" number guessing game")
@@ -30,10 +31,22 @@ def guessing_game():
                 print('you guessed the number correctly') #if the number is guessed correctly
                 print('number of guesses:', len(guesses))
                 return
-            elif guess< number:
-                print('your guess is too low') #if the number guessed is less than the number generated
+            
             else:
-                print('your guess is too high') #if the number guessed is grater than the generated number 
+                if previous_guess is not None:
+                    if abs(number - guess) < abs(number - previous_guess):
+                        print('Warmer! You are getting closer.')
+                    elif abs(number - guess) > abs(number - previous_guess):
+                        print('Colder! You are getting further away.')
+                    else:
+                        print('Same distance as your previous guess.')
+                        
+                previous_guess = guess
+                
+                if guess < number:
+                    print('your guess is too low') #if the number guessed is less than the number generated
+                else:
+                    print('your guess is too high') #if the number guessed is grater than the generated number 
 
             print('your guesses:', guesses)
 
